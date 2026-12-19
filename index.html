@@ -419,10 +419,251 @@
       .hero, .download-hero { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
+
+    /* Interactive space, drifting CS-inspired silhouettes, and a soft custom cursor */
+    #stars {
+      width: 100%;
+      height: 100%;
+      opacity: 0.92;
+    }
+
+    #space-scenery {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      isolation: isolate;
+    }
+
+    #space-scenery::before,
+    #space-scenery::after {
+      content: "";
+      position: absolute;
+      width: min(58vw, 760px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.22;
+      pointer-events: none;
+      animation: nebula-drift 28s ease-in-out infinite alternate;
+    }
+
+    #space-scenery::before {
+      top: -36%;
+      left: -22%;
+      background: radial-gradient(circle, rgba(139, 39, 220, 0.52), rgba(54, 28, 115, 0.08) 60%, transparent 72%);
+    }
+
+    #space-scenery::after {
+      right: -24%;
+      bottom: -48%;
+      background: radial-gradient(circle, rgba(44, 94, 194, 0.34), rgba(115, 35, 170, 0.08) 58%, transparent 72%);
+      animation-delay: -13s;
+    }
+
+    .space-object {
+      position: absolute;
+      display: block;
+      height: auto;
+      color: #c084fc;
+      opacity: 0.26;
+      filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.4));
+      translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+      animation: object-float 18s ease-in-out infinite;
+      will-change: transform, translate;
+    }
+
+    .space-soldier-one { width: clamp(82px, 9vw, 128px); left: 3%; top: 26%; }
+    .space-soldier-two { width: clamp(70px, 7vw, 98px); right: 5%; top: 58%; opacity: 0.22; animation-duration: 21s; animation-delay: -8s; }
+    .space-rifle-one { width: clamp(112px, 14vw, 190px); right: 16%; top: 15%; opacity: 0.2; animation-duration: 23s; animation-delay: -5s; }
+    .space-rifle-two { width: clamp(96px, 11vw, 148px); left: 18%; bottom: 15%; opacity: 0.18; animation-duration: 20s; animation-delay: -11s; }
+    .space-pistol { width: clamp(68px, 8vw, 100px); right: 35%; bottom: 18%; opacity: 0.17; animation-duration: 17s; animation-delay: -3s; }
+    .space-wrench { width: clamp(50px, 5vw, 72px); right: 13%; top: 37%; opacity: 0.32; animation-duration: 19s; animation-delay: -10s; }
+    .space-gear { width: clamp(48px, 5vw, 68px); left: 28%; top: 13%; opacity: 0.25; animation-duration: 25s; animation-delay: -6s; }
+
+    @keyframes object-float {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+      50% { transform: translate3d(10px, -20px, 0) rotate(7deg); }
+    }
+
+    @keyframes nebula-drift {
+      from { transform: translate3d(-12px, 8px, 0) scale(0.96); }
+      to { transform: translate3d(34px, -24px, 0) scale(1.08); }
+    }
+
+    .btn,
+    .mirror-btn,
+    .lang-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn::before,
+    .mirror-btn::before {
+      content: "";
+      position: absolute;
+      inset: -80% auto -80% -42%;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-22deg) translateX(-180%);
+      transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn:hover::before,
+    .mirror-btn:hover::before { transform: skewX(-22deg) translateX(560%); }
+
+    .btn { transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s, border-color 0.28s; }
+    .btn:hover { transform: translateY(-4px) scale(1.025); }
+    .btn:active { transform: translateY(-1px) scale(0.97); }
+
+    .btn-primary {
+      animation: button-breathe 3.4s ease-in-out infinite;
+    }
+
+    .btn-primary:hover {
+      animation-play-state: paused;
+      box-shadow: 0 12px 34px rgba(168, 85, 247, 0.56), 0 0 28px rgba(192, 132, 252, 0.3);
+    }
+
+    .btn-outline:hover,
+    .lang-btn:hover,
+    .mirror-btn:hover {
+      box-shadow: 0 0 24px rgba(192, 132, 252, 0.2);
+    }
+
+    .lang-btn { transition: color 0.2s, background 0.2s, transform 0.2s; }
+    .lang-btn:hover { transform: translateY(-1px); }
+
+    @keyframes button-breathe {
+      0%, 100% { box-shadow: 0 8px 24px rgba(147, 51, 234, 0.3); }
+      50% { box-shadow: 0 9px 30px rgba(147, 51, 234, 0.48), 0 0 16px rgba(192, 132, 252, 0.15); }
+    }
+
+    #trex-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 54px;
+      height: 54px;
+      opacity: 0;
+      z-index: 1000;
+      pointer-events: none;
+      transform: translate3d(calc(var(--cursor-x, -120px) - 6px), calc(var(--cursor-y, -120px) - 6px), 0);
+      transition: opacity 0.18s ease;
+      will-change: transform;
+    }
+
+    #trex-cursor.is-visible { opacity: 1; }
+    #trex-cursor img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform-origin: 13% 13%;
+      filter: drop-shadow(0 0 7px rgba(192, 38, 211, 0.58));
+      animation: cursor-pulse 2.6s ease-in-out infinite;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+
+    #trex-cursor.is-hovering img {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 11px rgba(192, 38, 211, 0.82));
+    }
+
+    #trex-cursor.is-pressed img { transform: scale(0.9); }
+
+    @keyframes cursor-pulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(192, 38, 211, 0.5)); }
+      50% { filter: drop-shadow(0 0 15px rgba(192, 38, 211, 0.92)) drop-shadow(0 0 25px rgba(126, 34, 206, 0.3)); }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.has-trex-cursor,
+      body.has-trex-cursor * { cursor: none !important; }
+    }
+
+    @media (max-width: 700px) {
+      .space-object { opacity: 0.18; }
+      .space-soldier-one { left: -14px; top: 19%; }
+      .space-soldier-two { right: -12px; top: 65%; }
+      .space-rifle-one { right: -26px; top: 12%; }
+      .space-rifle-two { left: -24px; bottom: 10%; }
+      .space-pistol { right: 8%; bottom: 24%; }
+      .space-wrench { right: 4%; top: 44%; }
+      .space-gear { left: 8%; top: 10%; }
+    }
+
+    #footer-text { position: relative; z-index: 1; }
+
+    @media (hover: none), (pointer: coarse) {
+      #trex-cursor { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
   <canvas id="stars"></canvas>
+  <div id="space-scenery" aria-hidden="true">
+    <svg class="space-object space-soldier-one" viewBox="0 0 140 160" aria-hidden="true">
+      <path d="M44 28c1-15 12-23 27-23s26 9 27 24l-8 8H49z" fill="#8b5cf6"/>
+      <path d="M49 31h43v10H49z" fill="#c084fc" opacity=".9"/>
+      <path d="M55 41h27l10 12-6 31H49l-6-31z" fill="#6d4aa6"/>
+      <path d="M49 51 31 59 18 82l9 7 20-18M86 51l17 7 12 18-8 8-20-15" fill="#a78bfa"/>
+      <path d="m52 80-4 37-8 27h17l13-27 8 27h17l-9-29-3-35z" fill="#514071"/>
+      <path d="M40 143h22v8H35zM81 143h20v8H79z" fill="#c084fc"/>
+      <path d="m72 63 27-8 3 7-25 12zM95 53l26-3 2 5-27 7zM102 50l9-7 4 1-6 10zM93 60l10 2-3 5-10-2z" fill="#ddd6fe"/>
+      <path d="M56 49h27v26H56z" fill="none" stroke="#d8b4fe" stroke-width="2" opacity=".75"/>
+      <path d="M60 57h7v8h-7zM72 57h7v8h-7z" fill="#211a38"/>
+    </svg>
+    <svg class="space-object space-soldier-two" viewBox="0 0 140 160" aria-hidden="true">
+      <g transform="translate(140 0) scale(-1 1)">
+        <path d="M44 28c1-15 12-23 27-23s26 9 27 24l-8 8H49z" fill="#22d3ee"/>
+        <path d="M49 31h43v10H49z" fill="#a5f3fc" opacity=".9"/>
+        <path d="M55 41h27l10 12-6 31H49l-6-31z" fill="#345b78"/>
+        <path d="M49 51 31 59 18 82l9 7 20-18M86 51l17 7 12 18-8 8-20-15" fill="#67e8f9"/>
+        <path d="m52 80-4 37-8 27h17l13-27 8 27h17l-9-29-3-35z" fill="#263b58"/>
+        <path d="M40 143h22v8H35zM81 143h20v8H79z" fill="#a5f3fc"/>
+        <path d="m72 63 27-8 3 7-25 12zM95 53l26-3 2 5-27 7zM102 50l9-7 4 1-6 10zM93 60l10 2-3 5-10-2z" fill="#cffafe"/>
+        <path d="M56 49h27v26H56z" fill="none" stroke="#a5f3fc" stroke-width="2" opacity=".75"/>
+        <path d="M60 57h7v8h-7zM72 57h7v8h-7z" fill="#16273a"/>
+      </g>
+    </svg>
+    <svg class="space-object space-rifle-one" viewBox="0 0 220 80" aria-hidden="true">
+      <path d="M9 34h25l9-9h16l8 8h39l10-8h16l8 8h23l7 7h28v7h-28l-7 6h-42l-9 12H98l4-12H69l-8 11H47l7-14H31l-6 8H13l6-13H9z" fill="#c4b5fd"/>
+      <path d="M67 34h33v8H67zM112 32h24v7h-24zM150 33h26v7h-26z" fill="#7c3aed"/>
+      <path d="M31 34h23v14H31zM184 38h31v5h-31z" fill="#a78bfa"/>
+      <path d="M45 48h17v12H45z" fill="#8b5cf6"/>
+      <circle cx="116" cy="44" r="2.5" fill="#f5f3ff"/>
+    </svg>
+    <svg class="space-object space-rifle-two" viewBox="0 0 220 80" aria-hidden="true">
+      <path d="M9 34h25l9-9h16l8 8h39l10-8h16l8 8h23l7 7h28v7h-28l-7 6h-42l-9 12H98l4-12H69l-8 11H47l7-14H31l-6 8H13l6-13H9z" fill="#a5f3fc"/>
+      <path d="M67 34h33v8H67zM112 32h24v7h-24zM150 33h26v7h-26z" fill="#0e7490"/>
+      <path d="M31 34h23v14H31zM184 38h31v5h-31z" fill="#67e8f9"/>
+      <path d="M45 48h17v12H45z" fill="#22d3ee"/>
+      <circle cx="116" cy="44" r="2.5" fill="#ecfeff"/>
+    </svg>
+    <svg class="space-object space-pistol" viewBox="0 0 150 90" aria-hidden="true">
+      <path d="M12 27h70l10 8h37v15h-40l-8 10H59l-8-10H28l-7 7H9l5-13H9V32h3z" fill="#c4b5fd"/>
+      <path d="M28 31h48v10H28zM88 37h34v6H88z" fill="#7c3aed"/>
+      <path d="m64 49 20 1-4 28H59l6-17z" fill="#8b5cf6"/>
+      <path d="M18 23h45v4H18z" fill="#e9d5ff" opacity=".8"/>
+    </svg>
+    <svg class="space-object space-wrench" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M63 13a29 29 0 0 0-35 36L12 65a11 11 0 0 0 15 15l16-16A29 29 0 0 0 80 29L62 46 49 43 46 30z" fill="none" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20" cy="72" r="4" fill="#22d3ee"/>
+    </svg>
+    <svg class="space-object space-gear" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M42 6h16l4 11 9 4 10-5 11 11-5 10 4 9 11 4v16l-11 4-4 9 5 10-11 11-10-5-9 4-4 11H42l-4-11-9-4-10 5L8 88l5-10-4-9-11-4V49l11-4 4-9-5-10 11-11 10 5 9-4z" transform="translate(8 4) scale(.82)" fill="none" stroke="#a78bfa" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="50" cy="50" r="13" fill="none" stroke="#22d3ee" stroke-width="7"/>
+    </svg>
+  </div>
 
   <header>
     <div class="container nav">
@@ -511,6 +752,7 @@
   </main>
 
   <footer id="footer-text"></footer>
+  <div id="trex-cursor" aria-hidden="true"><img src="assets/trex-cursor.png" alt="" /></div>
 
   <script>
     // =========================================================================
@@ -590,10 +832,11 @@
     const I18N = {
       ar: {
         dir: "rtl",
+        brand: 'أرشيف <span>تيريكس</span>',
         navHome: "الرئيسية",
         navProjects: "المشاريع",
         badge: "المصدر الرسمي والحصري • C# / .NET",
-        heroTitle: 'أهلاً بك في <span class="accent">TrexArchive</span>',
+        heroTitle: 'أهلاً بك في <span class="accent">أرشيف تيريكس</span>',
         heroDesc: "ده المصدر الرئيسي والحصري اللي بنشر عليه كل برامجي ومشاريعي بالـ C# بشكل مباشر وآمن. اضغط على صورة أي مشروع علشان تدخل لصفحة التحميل وتشوف كل الروابط والمتطلبات.",
         heroCta: "تصفح المشاريع",
         projectsTitle: 'المشاريع <span>والإصدارات</span>',
@@ -604,10 +847,11 @@
         hashTitle: "التحقق من الملف (SHA-256)",
         copyHash: "نسخ SHA-256",
         copied: "تم النسخ ✓",
-        footer: "© 2026 TrexArchive — جميع الإصدارات الرسمية تُنشر هنا حصريًا."
+        footer: "© 2026 أرشيف تيريكس — جميع الإصدارات الرسمية تُنشر هنا حصريًا."
       },
       en: {
         dir: "ltr",
+        brand: 'Trex<span>Archive</span>',
         navHome: "Home",
         navProjects: "Projects",
         badge: "Official & Exclusive Hub • C# / .NET",
@@ -626,6 +870,7 @@
       },
       ru: {
         dir: "ltr",
+        brand: 'Архив <span>Трекс</span>',
         navHome: "Главная",
         navProjects: "Проекты",
         badge: "Официальный архив • C# / .NET",
@@ -657,6 +902,7 @@
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
 
+      document.getElementById("nav-brand").innerHTML = t.brand;
       document.getElementById("nav-home").textContent = t.navHome;
       document.getElementById("nav-projects").textContent = t.navProjects;
       document.getElementById("hero-badge").textContent = t.badge;
@@ -742,33 +988,149 @@
     });
     window.addEventListener("hashchange", handleRoute);
 
-    // Subtle Starfield Animation
+    // Interactive starfield: particles drift, connect, and move away from the pointer.
     const canvas = document.getElementById("stars");
-    const ctx = canvas.getContext("2d");
-    let stars = [];
-    function initStars() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      stars = Array.from({ length: 75 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.4 + 0.4,
-        a: Math.random() * 0.7 + 0.2
-      }));
+    const ctx = canvas.getContext("2d", { alpha: true });
+    const cursor = document.getElementById("trex-cursor");
+    const floatingObjects = [...document.querySelectorAll(".space-object")];
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pointer = { x: -1000, y: -1000, active: false };
+    let particles = [];
+    let sceneWidth = window.innerWidth;
+    let sceneHeight = window.innerHeight;
+    let sceneScale = 1;
+
+    if (finePointer) document.body.classList.add("has-trex-cursor");
+
+    function resizeScene() {
+      sceneWidth = window.innerWidth;
+      sceneHeight = window.innerHeight;
+      sceneScale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(sceneWidth * sceneScale);
+      canvas.height = Math.round(sceneHeight * sceneScale);
+      ctx.setTransform(sceneScale, 0, 0, sceneScale, 0, 0);
+
+      const particleCount = Math.min(220, Math.max(72, Math.floor((sceneWidth * sceneHeight) / 7800)));
+      particles = Array.from({ length: particleCount }, () => {
+        const speed = Math.random() * 0.28 + 0.06;
+        const vx = (Math.random() - 0.5) * speed;
+        const vy = -Math.random() * speed;
+        return {
+          x: Math.random() * sceneWidth,
+          y: Math.random() * sceneHeight,
+          vx,
+          vy,
+          baseVx: vx,
+          baseVy: vy,
+          radius: Math.random() * 1.45 + 0.45,
+          alpha: Math.random() * 0.58 + 0.22,
+          phase: Math.random() * Math.PI * 2
+        };
+      });
     }
-    function drawStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of stars) {
-        ctx.fillStyle = `rgba(233, 213, 255, ${s.a})`;
+
+    function drawSpace() {
+      ctx.clearRect(0, 0, sceneWidth, sceneHeight);
+
+      if (pointer.active) {
+        const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 180);
+        glow.addColorStop(0, "rgba(147, 51, 234, 0.12)");
+        glow.addColorStop(1, "rgba(147, 51, 234, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(pointer.x - 180, pointer.y - 180, 360, 360);
+      }
+
+      const time = performance.now() * 0.001;
+      for (const particle of particles) {
+        particle.vx += (particle.baseVx - particle.vx) * 0.012;
+        particle.vy += (particle.baseVy - particle.vy) * 0.012;
+
+        if (pointer.active) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.hypot(dx, dy) || 1;
+          const radius = 148;
+          if (distance < radius) {
+            const force = ((radius - distance) / radius) * 0.13;
+            particle.vx += (dx / distance) * force;
+            particle.vy += (dy / distance) * force;
+          }
+        }
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        if (particle.x < -8) particle.x = sceneWidth + 8;
+        if (particle.x > sceneWidth + 8) particle.x = -8;
+        if (particle.y < -8) particle.y = sceneHeight + 8;
+        if (particle.y > sceneHeight + 8) particle.y = -8;
+
+        const twinkle = 0.74 + Math.sin(time * 1.5 + particle.phase) * 0.26;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 210, 255, ${particle.alpha * twinkle})`;
+        ctx.shadowColor = "rgba(192, 132, 252, 0.75)";
+        ctx.shadowBlur = particle.radius * 7;
+        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         ctx.fill();
       }
-      requestAnimationFrame(drawStars);
+
+      ctx.shadowBlur = 0;
+      const linkRadius = 112;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < linkRadius) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(168, 130, 255, ${(1 - distance / linkRadius) * 0.14})`;
+            ctx.lineWidth = 0.65;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      if (!reducedMotion) requestAnimationFrame(drawSpace);
     }
-    window.addEventListener("resize", initStars);
-    initStars();
-    drawStars();
+
+    window.addEventListener("pointermove", event => {
+      if (event.pointerType === "touch") return;
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.active = true;
+
+      if (finePointer) {
+        cursor.style.setProperty("--cursor-x", `${pointer.x}px`);
+        cursor.style.setProperty("--cursor-y", `${pointer.y}px`);
+        cursor.classList.add("is-visible");
+        const target = event.target instanceof Element ? event.target.closest("a, button, .card") : null;
+        cursor.classList.toggle("is-hovering", Boolean(target));
+      }
+
+      const offsetX = pointer.x / sceneWidth - 0.5;
+      const offsetY = pointer.y / sceneHeight - 0.5;
+      floatingObjects.forEach((object, index) => {
+        const depth = (index % 4 + 1) * -7;
+        object.style.setProperty("--parallax-x", `${offsetX * depth}px`);
+        object.style.setProperty("--parallax-y", `${offsetY * depth}px`);
+      });
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"));
+    window.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
+    window.addEventListener("pointerleave", () => {
+      pointer.active = false;
+      cursor.classList.remove("is-visible", "is-hovering", "is-pressed");
+    });
+    window.addEventListener("blur", () => {
+      pointer.active = false;
+      cursor.classList.remove("is-visible", "is-hovering", "is-pressed");
+    });
+    window.addEventListener("resize", resizeScene);
+    resizeScene();
+    drawSpace();
 
     applyLanguage(currentLang);
   </script>
