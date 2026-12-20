@@ -879,7 +879,14 @@
     .downloadable-addon-card { cursor: pointer; }
     .addon-download-label { display: inline-flex; margin-top: 13px; color: #f0d8ff; font-weight: 700; font-size: .88rem; text-shadow: 0 0 16px rgba(192,132,252,.42); }
     .downloadable-addon-card:hover .addon-download-label { color: #fff; }
-    .dashboard-project-card { cursor: pointer; }
+    .addon-logo-orbit { position: absolute; inset: 2% -2%; z-index: 1; pointer-events: none; }
+    .addon-logo-orbit img { position: absolute; width: clamp(48px, 7vw, 88px); aspect-ratio: 1; object-fit: cover; border-radius: 20%; opacity: .56; filter: drop-shadow(0 0 18px rgba(192,132,252,.52)); animation: logo-drift 8s ease-in-out infinite; }
+    .addon-logo-orbit img:nth-child(1) { top: 3%; left: 7%; animation-delay: -1.2s; }
+    .addon-logo-orbit img:nth-child(2) { top: 14%; right: 1%; width: clamp(36px, 5vw, 64px); animation-delay: -3s; }
+    .addon-logo-orbit img:nth-child(3) { bottom: 13%; left: -1%; width: clamp(34px, 5vw, 60px); animation-delay: -5s; }
+    .addon-logo-orbit img:nth-child(4) { bottom: 3%; right: 11%; animation-delay: -2.3s; }
+    .downloadable-addon-card, .dashboard-project-card { cursor: pointer; }
+    .downloadable-addon-card:hover .addon-download-label { color: #fff; }
     .dashboard-project-card .status-pill { border-color: rgba(192,132,252,.42); }
     .launch-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: rgba(6,5,13,.97); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .42s ease, visibility .42s; }
     .launch-overlay.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -1067,6 +1074,37 @@
           <figcaption id="dashboard-showcase-caption"></figcaption>
         </figure>
       </div>
+    <section id="addon-view" class="dashboard-view addon-detail-view" hidden aria-labelledby="addon-detail-title">
+      <div class="dashboard-back-row">
+        <a href="#addons" class="dashboard-back" id="addon-back"><span aria-hidden="true">←</span><span id="addon-back-label"></span></a>
+      </div>
+      <div class="dashboard-detail-layout">
+        <div class="dashboard-copy">
+          <div class="addon-logo-orbit" aria-hidden="true">
+            <img src="assets/cs16-notifier.png" alt="" /><img src="assets/cs16-notifier.png" alt="" />
+            <img src="assets/cs16-notifier.png" alt="" /><img src="assets/cs16-notifier.png" alt="" />
+          </div>
+          <div class="dashboard-copy-content">
+            <span class="dashboard-eyebrow" id="addon-detail-eyebrow"></span>
+            <h1 id="addon-detail-title"></h1>
+            <p class="dashboard-lead" id="addon-detail-description"></p>
+            <ul class="dashboard-features">
+              <li><span class="feature-orb">✦</span><span id="addon-detail-feature-one"></span></li>
+              <li><span class="feature-orb">✦</span><span id="addon-detail-feature-two"></span></li>
+              <li><span class="feature-orb">✦</span><span id="addon-detail-feature-three"></span></li>
+            </ul>
+            <div class="dashboard-download-wrap">
+              <a class="btn btn-primary dashboard-download" href="https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.zip" data-addon-detail-download><span class="download-glyph" aria-hidden="true">↓</span><span id="addon-detail-download-label"></span></a>
+              <span id="addon-detail-download-note"></span>
+            </div>
+          </div>
+        </div>
+        <figure class="dashboard-showcase-frame addon-showcase-frame">
+          <span class="showcase-glow" aria-hidden="true"></span>
+          <img src="assets/cs16-notifier.png" alt="CS1.6 Notifier add-on artwork" id="addon-detail-image" />
+          <figcaption id="addon-detail-caption"></figcaption>
+        </figure>
+      </div>
     </section>
   </main>
 
@@ -1100,9 +1138,9 @@
         image: "assets/cs16-notifier.png",
         title: { ar: "CS1.6 Notifier", en: "CS1.6 Notifier", ru: "CS1.6 Notifier" },
         summary: {
-          ar: "إضافة لـ Trex Dashboard لمتابعة سيرفرات CS 1.6 وإرسال التنبيهات عبر Discord. متاحة للتحميل.",
-          en: "A Trex Dashboard add-on for monitoring CS 1.6 servers and sending alerts through Discord. Available to download.",
-          ru: "Дополнение для Trex Dashboard: отслеживает серверы CS 1.6 и отправляет уведомления через Discord. Доступно для скачивания."
+          ar: "إضافة للعبة Counter-Strike 1.6 تتابع سيرفراتك المفضلة وتساعدك في اختيار الأنسب عبر Discord.",
+          en: "A Counter-Strike 1.6 add-on that tracks your favorite servers and helps you find a suitable one through Discord.",
+          ru: "Дополнение для Counter-Strike 1.6: следит за избранными серверами и помогает выбрать подходящий через Discord."
         },
         downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.zip"
       }
@@ -1129,7 +1167,7 @@
         addonsSub: "إضافات قابلة للتنزيل تُركّب كجزء إضافي من التطبيق.",
         addonType: "إضافة لـ Trex Dashboard",
         downloadReady: "متاحة للتحميل",
-        downloadAddon: "تحميل الإضافة",
+        downloadAddon: "التفاصيل والتحميل",
         comingSoon: "قيد التطوير",
         developmentNotice: "لسه قيد التطوير ✨",
         soundOn: "الصوت يعمل",
@@ -1157,7 +1195,7 @@
         addonsSub: "Downloadable add-ons that install as an extra part of the app.",
         addonType: "Add-on for Trex Dashboard",
         downloadReady: "Available to download",
-        downloadAddon: "Download add-on",
+        downloadAddon: "Details & download",
         comingSoon: "In development",
         developmentNotice: "Still in development ✨",
         soundOn: "Sound on",
@@ -1185,7 +1223,7 @@
         addonsSub: "Загружаемые дополнения, которые устанавливаются как часть приложения.",
         addonType: "Дополнение для Trex Dashboard",
         downloadReady: "Доступно для скачивания",
-        downloadAddon: "Скачать дополнение",
+        downloadAddon: "Подробнее и скачать",
         comingSoon: "В разработке",
         developmentNotice: "Пока в разработке ✨",
         soundOn: "Звук включен",
@@ -1225,6 +1263,48 @@
         download: "Скачать Trex Dashboard", downloadNote: "Официальный установщик для Windows",
         back: "Назад к проектам", showcaseCaption: "Управляйте дополнениями в одном рабочем пространстве",
         launch: "Готовим запуск...", thankYou: "Спасибо, что пользуетесь TrexArchive ✨"
+      }
+    };
+
+    const ADDON_I18N = {
+      ar: {
+        eyebrow: "إضافة لبرنامج Trex Dashboard",
+        title: "CS1.6 Notifier",
+        description: "إضافة لبرنامج Trex Dashboard، معمولة للعبة Counter-Strike 1.6. بتساعدك تتابع سيرفراتك المفضلة من غير ما تدخل اللعبة، وتستخدم أوامر بسيطة تلاقي بها سيرفرات كتير وتقارن بينها.",
+        featureOne: "تابع حالة سيرفراتك المفضلة من غير ما تفتح Counter-Strike 1.6.",
+        featureTwo: "استخدم أوامر بسيطة تساعدك تلاقي سيرفرات كتير بسرعة.",
+        featureThree: "قارن التأخير ومعلومات السيرفر عشان تختار الأنسب لك.",
+        download: "تحميل CS1.6 Notifier",
+        downloadNote: "ملف الإضافة الرسمي · ZIP",
+        back: "العودة إلى الإضافات",
+        caption: "CS1.6 Notifier — سيرفراتك المفضلة في متناولك",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.zip"
+      },
+      en: {
+        eyebrow: "An add-on for Trex Dashboard",
+        title: "CS1.6 Notifier",
+        description: "An add-on for Trex Dashboard, made for Counter-Strike 1.6. Follow your favorite servers without entering the game, and use simple commands to find and compare many servers.",
+        featureOne: "Check your favorite servers without opening Counter-Strike 1.6.",
+        featureTwo: "Use simple commands to find a wide range of servers quickly.",
+        featureThree: "Compare latency and server details to choose the best fit for you.",
+        download: "Download CS1.6 Notifier",
+        downloadNote: "Official extension package · ZIP",
+        back: "Back to add-ons",
+        caption: "CS1.6 Notifier — your favorite servers at a glance",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.zip"
+      },
+      ru: {
+        eyebrow: "Дополнение для Trex Dashboard",
+        title: "CS1.6 Notifier",
+        description: "Дополнение для Trex Dashboard, созданное для Counter-Strike 1.6. Следите за избранными серверами, не заходя в игру, и находите и сравнивайте серверы с помощью простых команд.",
+        featureOne: "Проверяйте избранные серверы, не запуская Counter-Strike 1.6.",
+        featureTwo: "Используйте простые команды, чтобы быстро находить разные серверы.",
+        featureThree: "Сравнивайте задержку и данные серверов, чтобы выбрать подходящий.",
+        download: "Скачать CS1.6 Notifier",
+        downloadNote: "Официальный архив дополнения · ZIP",
+        back: "Назад к дополнениям",
+        caption: "CS1.6 Notifier — избранные серверы под рукой",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.zip"
       }
     };
 
@@ -1293,6 +1373,17 @@
       document.getElementById("dashboard-back-label").textContent = dashboardText.back;
       document.getElementById("dashboard-showcase-caption").textContent = dashboardText.showcaseCaption;
       document.getElementById("launch-message-text").textContent = dashboardText.launch;
+      const addonText = ADDON_I18N[currentLang];
+      document.getElementById("addon-detail-eyebrow").textContent = addonText.eyebrow;
+      document.getElementById("addon-detail-title").textContent = addonText.title;
+      document.getElementById("addon-detail-description").textContent = addonText.description;
+      document.getElementById("addon-detail-feature-one").textContent = addonText.featureOne;
+      document.getElementById("addon-detail-feature-two").textContent = addonText.featureTwo;
+      document.getElementById("addon-detail-feature-three").textContent = addonText.featureThree;
+      document.getElementById("addon-detail-download-label").textContent = addonText.download;
+      document.getElementById("addon-detail-download-note").textContent = addonText.downloadNote;
+      document.getElementById("addon-back-label").textContent = addonText.back;
+      document.getElementById("addon-detail-caption").textContent = addonText.caption;
 
       renderProjects();
       renderAddons();
@@ -1305,7 +1396,7 @@
       const isDashboard = !isAddon && item.id === "trex-dashboard";
       const isDownloadableAddon = isAddon && Boolean(item.downloadUrl);
       const ariaLabel = title + ": " + (isDashboard ? DASHBOARD_I18N[currentLang].eyebrow : isDownloadableAddon ? I18N[currentLang].downloadReady : I18N[currentLang].comingSoon);
-      const cardAction = isDashboard ? "data-open-dashboard" : isDownloadableAddon ? "data-addon-download=\"" + escapeHtml(item.downloadUrl) + "\"" : "data-under-development";
+      const cardAction = isDashboard ? "data-open-dashboard" : isDownloadableAddon ? "data-open-addon" : "data-under-development";
       const cardStatus = isDashboard ? DASHBOARD_I18N[currentLang].download : isDownloadableAddon ? I18N[currentLang].downloadReady : I18N[currentLang].comingSoon;
 
       return "<article class=\"" + cardClass + (isDashboard ? " dashboard-project-card" : isDownloadableAddon ? " downloadable-addon-card" : "") + "\" role=\"button\" tabindex=\"0\" data-project=\"" + escapeHtml(item.id) + "\" " + cardAction + " aria-label=\"" + escapeHtml(ariaLabel) + "\">" +
@@ -1434,14 +1525,25 @@
     function openDashboardProject() {
       document.getElementById("home-view").hidden = true;
       document.getElementById("dashboard-view").hidden = false;
+      document.getElementById("addon-view").hidden = true;
       document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.id === "nav-projects"));
       window.history.replaceState(null, "", "#trex-dashboard");
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+
+    function openAddonDetail() {
+      document.getElementById("home-view").hidden = true;
+      document.getElementById("dashboard-view").hidden = true;
+      document.getElementById("addon-view").hidden = false;
+      document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.id === "nav-addons"));
+      window.history.replaceState(null, "", "#cs16-notifier");
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
 
     function showArchiveSection(hash) {
       const section = hash === "#home" ? "home" : hash === "#addons" ? "addons" : "projects";
       document.getElementById("dashboard-view").hidden = true;
+      document.getElementById("addon-view").hidden = true;
       document.getElementById("home-view").hidden = false;
       document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.id === "nav-" + section));
       window.history.replaceState(null, "", hash);
@@ -1449,7 +1551,7 @@
       if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
     }
 
-    function startDashboardDownload() {
+    function startSpaceDownload(downloadUrl) {
       const overlay = document.getElementById("launch-overlay");
       if (overlay.classList.contains("is-active")) return;
       if (Date.now() - lastInteractionSoundAt > 650) playHeavenlyChime("launch");
@@ -1489,13 +1591,17 @@
         toast.classList.add("is-visible");
         window.clearTimeout(toastTimeout);
         toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), 3600);
-        window.location.href = DASHBOARD_DOWNLOAD_URL;
+        window.location.href = downloadUrl;
       }, 5000);
+    }
+
+    function startDashboardDownload() {
+      startSpaceDownload(DASHBOARD_DOWNLOAD_URL);
     }
 
     document.addEventListener("click", event => {
       const target = event.target instanceof Element ? event.target : null;
-      const sectionLink = target && target.closest("#nav-brand, #nav-home, #nav-projects, #nav-addons, #dashboard-back-projects");
+      const sectionLink = target && target.closest("#nav-brand, #nav-home, #nav-projects, #nav-addons, #dashboard-back-projects, #addon-back");
       if (sectionLink) {
         event.preventDefault();
         showArchiveSection(sectionLink.getAttribute("href") || "#home");
@@ -1503,6 +1609,10 @@
       }
       const dashboardCard = target && target.closest("[data-open-dashboard]");
       if (dashboardCard) { event.preventDefault(); openDashboardProject(); return; }
+      const addonCard = target && target.closest("[data-open-addon]");
+      if (addonCard) { event.preventDefault(); openAddonDetail(); return; }
+      const addonDetailButton = target && target.closest("[data-addon-detail-download]");
+      if (addonDetailButton) { event.preventDefault(); startSpaceDownload(ADDON_I18N[currentLang].downloadUrl); return; }
       const downloadButton = target && target.closest("[data-dashboard-download]");
       if (downloadButton) { event.preventDefault(); startDashboardDownload(); return; }
       const addonDownload = target && target.closest("[data-addon-download]");
@@ -1534,6 +1644,14 @@
       if (dashboardCard && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault(); openDashboardProject(); return;
       }
+      const addonCard = target && target.closest("[data-open-addon]");
+      if (addonCard && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault(); openAddonDetail(); return;
+      }
+      const addonDetailButton = target && target.closest("[data-addon-detail-download]");
+      if (addonDetailButton && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault(); startSpaceDownload(ADDON_I18N[currentLang].downloadUrl); return;
+      }
       const downloadButton = target && target.closest("[data-dashboard-download]");
       if (downloadButton && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault(); startDashboardDownload(); return;
@@ -1559,7 +1677,7 @@
     document.addEventListener("pointerdown", event => {
       if (event.button === undefined || event.button === 0) {
         const target = event.target instanceof Element ? event.target : null;
-        const kind = target && target.closest("[data-dashboard-download]") ? "launch" : "click";
+        const kind = target && target.closest("[data-dashboard-download], [data-addon-detail-download]") ? "launch" : "click";
         lastInteractionSoundAt = Date.now();
         playHeavenlyChime(kind);
       }
@@ -1684,7 +1802,7 @@
         cursor.style.setProperty("--cursor-x", pointer.x + "px");
         cursor.style.setProperty("--cursor-y", pointer.y + "px");
         cursor.classList.add("is-visible");
-        const target = event.target instanceof Element ? event.target.closest("a, button, [data-under-development], [data-open-dashboard], [data-dashboard-download], [data-addon-download]") : null;
+        const target = event.target instanceof Element ? event.target.closest("a, button, [data-under-development], [data-open-dashboard], [data-dashboard-download], [data-open-addon], [data-addon-detail-download]") : null;
         cursor.classList.toggle("is-hovering", Boolean(target));
 
         const now = performance.now();
