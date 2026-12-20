@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #0b0816;
-      --bg-card: rgba(24, 18, 43, 0.78);
-      --border: rgba(192, 132, 252, 0.2);
-      --accent: #c084fc;
-      --accent-strong: #9333ea;
+      --bg-deep: #07070b;
+      --bg-card: rgba(13, 13, 18, 0.86);
+      --border: rgba(169, 145, 205, 0.17);
+      --accent: #c5a7f5;
+      --accent-strong: #7940c8;
       --text-main: #f5f3ff;
       --text-muted: #b8b0d3;
       --success: #22c55e;
@@ -31,9 +31,9 @@
       min-height: 100vh;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(147, 51, 234, 0.22), transparent 40%),
-        radial-gradient(circle at 80% 10%, rgba(88, 28, 135, 0.28), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(126, 34, 206, 0.16), transparent 45%);
+        radial-gradient(ellipse at 18% 18%, rgba(111, 69, 157, 0.17), transparent 35%),
+        radial-gradient(ellipse at 84% 12%, rgba(50, 44, 66, 0.17), transparent 42%),
+        linear-gradient(138deg, #07070a 0%, #120d1a 48%, #060608 100%);
     }
 
     /* Starfield Background */
@@ -83,10 +83,10 @@
     }
     .brand span { color: var(--accent); }
     .brand-name > span { color: var(--accent); }
-    .brand-mark { width: 42px; height: 42px; padding: 2px; flex: 0 0 auto; position: relative; border-radius: 15px; background: linear-gradient(135deg, rgba(103,232,249,.84), rgba(147,51,234,.9) 62%, rgba(250,204,119,.8)); box-shadow: 0 0 22px rgba(147,51,234,.3); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .brand-mark { width: 42px; height: 42px; padding: 2px; flex: 0 0 auto; position: relative; border-radius: 15px; background: linear-gradient(135deg, #09090f, #28143a 55%, #7940c8); box-shadow: 0 0 19px rgba(121,64,200,.28); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
     .brand-mark::after { content: ""; position: absolute; inset: -4px; border: 1px solid rgba(192,132,252,.42); border-radius: 18px; opacity: .65; animation: brand-orbit 7s linear infinite; pointer-events: none; }
     .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
-    .brand:hover .brand-mark { transform: translateY(-2px) rotate(-5deg) scale(1.04); box-shadow: 0 0 28px rgba(34,211,238,.35), 0 0 38px rgba(147,51,234,.3); }
+    .brand:hover .brand-mark { transform: translateY(-2px) rotate(-5deg) scale(1.04); box-shadow: 0 0 28px rgba(121,64,200,.42), 0 0 38px rgba(147,51,234,.22); }
     @keyframes brand-orbit { to { transform: rotate(360deg); } }
 
     .nav-links {
@@ -204,7 +204,7 @@
     }
 
     .hero-visual {
-      background: linear-gradient(145deg, rgba(147, 51, 234, 0.16), rgba(24, 18, 43, 0.6));
+      background: linear-gradient(145deg, rgba(72, 47, 101, 0.14), rgba(9, 9, 13, 0.88));
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 28px;
@@ -281,7 +281,7 @@
       position: relative;
       isolation: isolate;
       border-color: rgba(192, 132, 252, 0.25);
-      background: linear-gradient(155deg, rgba(26, 18, 43, 0.98), rgba(12, 9, 21, 0.98));
+      background: linear-gradient(155deg, rgba(20, 18, 25, 0.98), rgba(7, 7, 10, 0.99));
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
     }
 
@@ -556,7 +556,7 @@
     #space-scenery::before {
       top: -36%;
       left: -22%;
-      background: radial-gradient(circle, rgba(139, 39, 220, 0.52), rgba(54, 28, 115, 0.08) 60%, transparent 72%);
+      background: radial-gradient(circle, rgba(111, 69, 157, 0.3), rgba(36, 25, 49, 0.07) 60%, transparent 72%);
     }
 
     #space-scenery::after {
@@ -759,7 +759,7 @@
       position: relative;
       border-radius: 16px;
       border: 1px solid rgba(192, 132, 252, 0.18);
-      background: radial-gradient(circle at 50% 38%, rgba(147, 51, 234, 0.2), rgba(9, 6, 18, 0.82) 70%);
+      background: radial-gradient(circle at 50% 38%, rgba(90, 58, 126, 0.16), rgba(7, 7, 10, 0.92) 72%);
       box-shadow: inset 0 0 45px rgba(124, 58, 237, 0.1);
     }
 
