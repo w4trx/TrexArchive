@@ -9,4 +9,4 @@
 - `assets/half-life1-notifier.png` — صورة HalfLife1 Notifier.
 - `assets/half-life1-icon.png` — شعار Half-Life الذي يطفو حول وصف الإضافة.
 
-صفحتا الإضافتين تعرضان المزايا وزر التنزيل مع مؤثر التحميل الفضائي. زر CS1.6 يشير إلى `CS1.6 Notifier.trex`، وزر Half-Life يشير إلى `HalfLife1.Notifier.trex` داخل مجلد تنزيلات الريبو. زر Trex Dashboard يشير إلى إصدار 0.3.16.
+صفحتا الإضافتين تعرضان المزايا وزر التنزيل مع مؤثر التحميل الفضائي. زر CS1.6 يشير إلى `CS1.6 Notifier.trex`، وزر Half-Life يشير إلى `HalfLife1.Notifier.trex` داخل مجلد تنزيلات الريبو. زر Trex Dashboard يشير إلى إصدار 0.3.17.
