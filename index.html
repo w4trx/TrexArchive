@@ -79,9 +79,15 @@
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
     .brand span { color: var(--accent); }
+    .brand-name > span { color: var(--accent); }
+    .brand-mark { width: 42px; height: 42px; padding: 2px; flex: 0 0 auto; position: relative; border-radius: 15px; background: linear-gradient(135deg, rgba(103,232,249,.84), rgba(147,51,234,.9) 62%, rgba(250,204,119,.8)); box-shadow: 0 0 22px rgba(147,51,234,.3); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .brand-mark::after { content: ""; position: absolute; inset: -4px; border: 1px solid rgba(192,132,252,.42); border-radius: 18px; opacity: .65; animation: brand-orbit 7s linear infinite; pointer-events: none; }
+    .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
+    .brand:hover .brand-mark { transform: translateY(-2px) rotate(-5deg) scale(1.04); box-shadow: 0 0 28px rgba(34,211,238,.35), 0 0 38px rgba(147,51,234,.3); }
+    @keyframes brand-orbit { to { transform: rotate(360deg); } }
 
     .nav-links {
       display: flex;
@@ -247,6 +253,8 @@
     }
 
     .card {
+      position: relative;
+      isolation: isolate;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -255,9 +263,16 @@
       transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
       display: flex;
       flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: card-arrive .65s cubic-bezier(.2,.8,.2,1) both;
     }
+    .card:nth-child(2) { animation-delay: .09s; }
+    .card::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(192,132,252,.16), transparent 72%); transition: opacity .2s ease; }
+    .card:hover::before { opacity: 1; }
+    @keyframes card-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .card:hover {
-      transform: translateY(-6px);
+      transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translateY(-6px);
       border-color: var(--accent);
       box-shadow: 0 14px 36px rgba(147, 51, 234, 0.24);
     }
@@ -697,6 +712,13 @@
     }
 
     .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .discord-nav { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; position: relative; border: 1px solid rgba(142,160,255,.35); border-radius: 999px; background: linear-gradient(135deg, rgba(88,101,242,.18), rgba(147,51,234,.12)); color: #dbe1ff; text-decoration: none; font-size: .82rem; font-weight: 800; white-space: nowrap; transition: transform .22s, background .22s, border-color .22s, box-shadow .22s; }
+    .discord-nav:hover { transform: translateY(-2px); border-color: rgba(173,184,255,.72); background: rgba(88,101,242,.28); box-shadow: 0 8px 25px rgba(88,101,242,.22); }
+    .discord-icon { width: 19px; height: 19px; fill: currentColor; transition: transform .3s; }
+    .discord-nav.is-launching .discord-icon { animation: discord-pop .72s cubic-bezier(.2,.8,.2,1); }
+    .discord-nav.is-launching::after { content: "✦"; position: absolute; top: -10px; inset-inline-end: 0; color: #fff; font-size: 15px; animation: discord-spark .72s ease-out both; pointer-events: none; }
+    @keyframes discord-pop { 0% { transform: scale(1) rotate(0); } 35% { transform: scale(1.34) rotate(-13deg); filter: drop-shadow(0 0 10px #a5b4fc); } 100% { transform: scale(1) rotate(0); } }
+    @keyframes discord-spark { from { opacity: 0; transform: translateY(8px) scale(.3) rotate(-35deg); } 45% { opacity: 1; } to { opacity: 0; transform: translateY(-17px) scale(1.25) rotate(35deg); } }
 
     .sound-toggle {
       display: inline-flex;
@@ -752,6 +774,8 @@
     }
 
     .release-orbit { position: relative; width: 112px; height: 112px; margin-bottom: 3px; }
+    .release-logo { position: absolute; z-index: 2; inset: 22px; width: 68px; height: 68px; object-fit: contain; border-radius: 50%; filter: drop-shadow(0 0 13px rgba(192,132,252,.72)); animation: release-logo-float 3.4s ease-in-out infinite; }
+    @keyframes release-logo-float { 0%,100% { transform: translateY(0) scale(.97); } 50% { transform: translateY(-5px) scale(1.04); } }
     .orbit-core {
       position: absolute;
       inset: 34px;
@@ -839,6 +863,9 @@
       .nav-tools { gap: 6px; }
       .sound-toggle { padding: 7px 9px; }
       .sound-toggle span { display: none; }
+      .discord-nav { width: 38px; min-width: 38px; padding: 0; }
+      .discord-nav-label { display: none; }
+      .brand-mark { width: 36px; height: 36px; }
     }
 
     @media (max-width: 700px) {
@@ -985,13 +1012,17 @@
 
   <header>
     <div class="container nav">
-      <a href="#home" class="brand" id="nav-brand">Trex<span>Archive</span></a>
+      <a href="#home" class="brand" id="nav-brand"><span class="brand-mark"><img src="assets/trex-archive-logo.png" alt="" /></span><span class="brand-name" id="nav-brand-label"></span></a>
       <nav class="nav-links">
         <a href="#home" id="nav-home" class="active"></a>
         <a href="#projects" id="nav-projects"></a>
         <a href="#addons" id="nav-addons"></a>
       </nav>
       <div class="nav-tools">
+        <a class="discord-nav" id="nav-discord" href="https://discord.gg/DHGu87Wuuz" target="_blank" rel="noopener noreferrer" aria-label="Contact us on Discord" title="Contact us on Discord">
+          <svg class="discord-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.75 5.15a18.6 18.6 0 0 0-4.6-1.42l-.56 1.14a17.1 17.1 0 0 0-5.18 0l-.56-1.14a18.6 18.6 0 0 0-4.6 1.42C1.34 9.4.55 13.55.94 17.65a18.8 18.8 0 0 0 5.64 2.84l1.22-1.98a12.2 12.2 0 0 1-1.92-.92l.47-.37c3.7 1.7 7.73 1.7 11.39 0l.47.37c-.61.36-1.25.67-1.92.92l1.22 1.98a18.8 18.8 0 0 0 5.64-2.84c.47-4.75-.8-8.86-3.4-12.5ZM8.5 14.63c-1.1 0-1.99-1.01-1.99-2.25s.88-2.25 1.99-2.25 2.01 1.01 1.99 2.25c0 1.24-.88 2.25-1.99 2.25Zm7 0c-1.1 0-1.99-1.01-1.99-2.25s.88-2.25 1.99-2.25 2.01 1.01 1.99 2.25c0 1.24-.88 2.25-1.99 2.25Z"/></svg>
+          <span class="discord-nav-label" id="nav-discord-label"></span>
+        </a>
         <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>
           <span id="sound-toggle-label"></span>
@@ -1019,7 +1050,7 @@
         </div>
         <div class="hero-visual">
           <div class="release-console">
-            <div class="release-orbit"><span class="orbit-core"></span><span class="orbit-ring orbit-ring-one"></span><span class="orbit-ring orbit-ring-two"></span></div>
+            <div class="release-orbit"><span class="orbit-core"></span><img class="release-logo" src="assets/trex-archive-logo.png" alt="" /><span class="orbit-ring orbit-ring-one"></span><span class="orbit-ring orbit-ring-two"></span></div>
             <p class="release-kicker" id="visual-kicker"></p>
             <strong id="visual-title"></strong>
             <div class="release-status"><span class="status-light"></span><span id="visual-status"></span></div>
@@ -1163,17 +1194,18 @@
         navHome: "الرئيسية",
         navProjects: "المشاريع",
         navAddons: "الإضافات",
+        navContact: "تواصل معنا",
         badge: "المصدر الرسمي لبرامجي ومشاريعي الحصرية",
         heroTitle: 'برامجي ومشاريعي <span class="accent">الحصرية</span>',
-        heroDesc: "هنا بنزل برامجي الحصرية ومشاريعي. كل جديد هتلاقيه هنا أولاً.",
+        heroDesc: "برامج وإضافات للألعاب وحاجات تانية، في مكان واحد.",
         heroCta: "استكشف المشاريع",
         visualKicker: "إصدارات تريكس الحصرية",
         visualTitle: "كل جديد يبدأ من هنا",
         visualStatus: "مشاريع جديدة قيد التطوير",
         projectsTitle: "المشاريع",
-        projectsSub: "مشاريع تريكس الجديدة — قيد التطوير حالياً.",
+        projectsSub: "اختار مشروعك واستكشفه.",
         addonsTitle: "الإضافات",
-        addonsSub: "إضافات قابلة للتنزيل تُركّب كجزء إضافي من التطبيق.",
+        addonsSub: "إضافات جاهزة للتجربة.",
         addonType: "إضافة لـ Trex Dashboard",
         downloadReady: "متاحة للتحميل",
         downloadAddon: "التفاصيل والتحميل",
@@ -1191,17 +1223,18 @@
         navHome: "Home",
         navProjects: "Projects",
         navAddons: "Add-ons",
+        navContact: "Contact us",
         badge: "The official home for my exclusive projects",
         heroTitle: 'My projects, <span class="accent">all in one place</span>',
-        heroDesc: "This is where I publish my exclusive software and projects. New releases appear here first.",
+        heroDesc: "Game tools and add-ons, all in one place.",
         heroCta: "Explore Projects",
         visualKicker: "Exclusive Trex releases",
         visualTitle: "Something new starts here",
         visualStatus: "New projects in development",
         projectsTitle: "Projects",
-        projectsSub: "New Trex projects — currently in development.",
+        projectsSub: "Pick a project to explore.",
         addonsTitle: "Add-ons",
-        addonsSub: "Downloadable add-ons that install as an extra part of the app.",
+        addonsSub: "Add-ons ready to explore.",
         addonType: "Add-on for Trex Dashboard",
         downloadReady: "Available to download",
         downloadAddon: "Details & download",
@@ -1219,17 +1252,18 @@
         navHome: "Главная",
         navProjects: "Проекты",
         navAddons: "Дополнения",
+        navContact: "Связаться",
         badge: "Официальный архив эксклюзивных проектов",
         heroTitle: 'Мои проекты <span class="accent">в одном месте</span>',
-        heroDesc: "Здесь я публикую свои эксклюзивные программы и проекты. Новинки появляются здесь первыми.",
+        heroDesc: "Игровые инструменты и дополнения — в одном месте.",
         heroCta: "Смотреть проекты",
         visualKicker: "Эксклюзивные релизы Trex",
         visualTitle: "Здесь начинается новое",
         visualStatus: "Новые проекты в разработке",
         projectsTitle: "Проекты",
-        projectsSub: "Новые проекты Trex — сейчас в разработке.",
+        projectsSub: "Выберите проект для просмотра.",
         addonsTitle: "Дополнения",
-        addonsSub: "Загружаемые дополнения, которые устанавливаются как часть приложения.",
+        addonsSub: "Дополнения, готовые к знакомству.",
         addonType: "Дополнение для Trex Dashboard",
         downloadReady: "Доступно для скачивания",
         downloadAddon: "Подробнее и скачать",
@@ -1388,10 +1422,13 @@
         button.classList.toggle("active", button.dataset.lang === currentLang);
       });
 
-      document.getElementById("nav-brand").innerHTML = t.brand;
+      document.getElementById("nav-brand-label").innerHTML = t.brand;
       document.getElementById("nav-home").textContent = t.navHome;
       document.getElementById("nav-projects").textContent = t.navProjects;
       document.getElementById("nav-addons").textContent = t.navAddons;
+      document.getElementById("nav-discord-label").textContent = t.navContact;
+      document.getElementById("nav-discord").setAttribute("aria-label", t.navContact + " on Discord");
+      document.getElementById("nav-discord").setAttribute("title", t.navContact);
       document.getElementById("hero-badge").textContent = t.badge;
       document.getElementById("hero-title").innerHTML = t.heroTitle;
       document.getElementById("hero-desc").textContent = t.heroDesc;
@@ -1436,8 +1473,7 @@
         "</div>" +
         "<div class=\"card-body\">" +
           "<h3 class=\"card-title\">" + escapeHtml(title) + "</h3>" +
-          (isAddon ? "<p class=\"card-desc\">" + escapeHtml(item.summary[currentLang]) + "</p>" +
-            "<div class=\"card-meta\"><span class=\"tag tag-addon\">" + escapeHtml(I18N[currentLang].addonType) + "</span></div>" +
+          (isAddon ? "<div class=\"card-meta\"><span class=\"tag tag-addon\">" + escapeHtml(I18N[currentLang].addonType) + "</span></div>" +
             (isDownloadableAddon ? "<span class=\"addon-download-label\">" + escapeHtml(I18N[currentLang].downloadAddon) + " ↓</span>" : "") : "") +
         "</div>" +
       "</article>";
@@ -1546,6 +1582,14 @@
       localStorage.setItem("trex_sound_enabled", String(soundEnabled));
       updateSoundToggle();
       if (soundEnabled) playHeavenlyChime("click");
+    });
+
+    document.getElementById("nav-discord").addEventListener("click", event => {
+      const link = event.currentTarget;
+      link.classList.remove("is-launching");
+      void link.offsetWidth;
+      link.classList.add("is-launching");
+      window.setTimeout(() => link.classList.remove("is-launching"), 760);
     });
 
     const DASHBOARD_DOWNLOAD_URL = "https://github.com/w4trx/TrexArchive/releases/download/TrexDashboard-v0.3.14/TrexDashboardSetup.exe";
@@ -1862,6 +1906,24 @@
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
+
+      const activeCard = event.target instanceof Element ? event.target.closest(".card") : null;
+      document.querySelectorAll(".card").forEach(card => {
+        if (card !== activeCard) {
+          card.style.removeProperty("--spot-x");
+          card.style.removeProperty("--spot-y");
+          card.style.removeProperty("--tilt-x");
+          card.style.removeProperty("--tilt-y");
+          return;
+        }
+        const rect = card.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (pointer.x - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (pointer.y - rect.top) / rect.height));
+        card.style.setProperty("--spot-x", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--spot-y", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--tilt-x", ((x - .5) * 5).toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", ((.5 - y) * 4).toFixed(2) + "deg");
+      });
 
       if (finePointer) {
         cursor.style.setProperty("--cursor-x", pointer.x + "px");
