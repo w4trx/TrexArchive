@@ -801,7 +801,7 @@
       65% { transform: translateX(-4px); }
     }
 
-    .addons-grid { grid-template-columns: minmax(0, 590px); justify-content: center; }
+    .addons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: center; }
     .addon-card .card-img-wrap { aspect-ratio: 16 / 9; }
     .addon-card .card-img-wrap img { object-position: center 45%; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
@@ -880,7 +880,7 @@
     .addon-download-label { display: inline-flex; margin-top: 13px; color: #f0d8ff; font-weight: 700; font-size: .88rem; text-shadow: 0 0 16px rgba(192,132,252,.42); }
     .downloadable-addon-card:hover .addon-download-label { color: #fff; }
     .addon-logo-orbit { position: absolute; inset: 2% -2%; z-index: 1; pointer-events: none; }
-    .addon-logo-orbit img { position: absolute; width: clamp(48px, 7vw, 88px); aspect-ratio: 1; object-fit: cover; border-radius: 20%; opacity: .56; filter: drop-shadow(0 0 18px rgba(192,132,252,.52)); animation: logo-drift 8s ease-in-out infinite; }
+    .addon-logo-orbit img { position: absolute; width: clamp(48px, 7vw, 88px); aspect-ratio: 1; object-fit: contain; padding: 5px; border-radius: 20%; background: rgba(13, 14, 21, .62); border: 1px solid rgba(192,132,252,.2); opacity: .7; filter: drop-shadow(0 0 18px rgba(192,132,252,.52)); animation: logo-drift 8s ease-in-out infinite; }
     .addon-logo-orbit img:nth-child(1) { top: 3%; left: 7%; animation-delay: -1.2s; }
     .addon-logo-orbit img:nth-child(2) { top: 14%; right: 1%; width: clamp(36px, 5vw, 64px); animation-delay: -3s; }
     .addon-logo-orbit img:nth-child(3) { bottom: 13%; left: -1%; width: clamp(34px, 5vw, 60px); animation-delay: -5s; }
@@ -1090,7 +1090,7 @@
               <li><span class="feature-orb">✦</span><span id="addon-detail-feature-three"></span></li>
             </ul>
             <div class="dashboard-download-wrap">
-              <a class="btn btn-primary dashboard-download" href="https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.trex" data-addon-detail-download><span class="download-glyph" aria-hidden="true">↓</span><span id="addon-detail-download-label"></span></a>
+              <a class="btn btn-primary dashboard-download" href="https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/CS1.6%20Notifier.trex" data-addon-detail-download><span class="download-glyph" aria-hidden="true">↓</span><span id="addon-detail-download-label"></span></a>
               <span id="addon-detail-download-note"></span>
             </div>
           </div>
@@ -1138,7 +1138,20 @@
           en: "A Counter-Strike 1.6 add-on that tracks your favorite servers and helps you find a suitable one through Discord.",
           ru: "Дополнение для Counter-Strike 1.6: следит за избранными серверами и помогает выбрать подходящий через Discord."
         },
-        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.trex"
+        icon: "assets/cs16-icon.png",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/CS1.6%20Notifier.trex"
+      },
+      {
+        id: "halflife1-notifier",
+        image: "assets/half-life1-notifier.png",
+        title: { ar: "HalfLife1 Notifier", en: "HalfLife1 Notifier", ru: "HalfLife1 Notifier" },
+        summary: {
+          ar: "إضافة Half-Life 1 لمتابعة السيرفرات المفضلة واستكشاف سيرفرات جديدة من Discord.",
+          en: "A Half-Life 1 add-on for tracking favorite servers and exploring new ones through Discord.",
+          ru: "Дополнение Half-Life 1 для отслеживания избранных серверов и поиска новых через Discord."
+        },
+        icon: "assets/half-life1-icon.png",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/HalfLife1.Notifier.trex"
       }
     ];
 
@@ -1265,7 +1278,7 @@
         downloadNote: "ملف الإضافة الرسمي · TREX",
         back: "العودة إلى الإضافات",
         caption: "CS1.6 Notifier — سيرفراتك المفضلة في متناولك",
-        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.trex"
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/CS1.6%20Notifier.trex"
       },
       en: {
         eyebrow: "An add-on for Trex Dashboard",
@@ -1278,7 +1291,7 @@
         downloadNote: "Official extension package · TREX",
         back: "Back to add-ons",
         caption: "CS1.6 Notifier — your favorite servers at a glance",
-        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.trex"
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/CS1.6%20Notifier.trex"
       },
       ru: {
         eyebrow: "Дополнение для Trex Dashboard",
@@ -1288,16 +1301,59 @@
         featureTwo: "Используйте простые команды, чтобы быстро находить разные серверы.",
         featureThree: "Сравнивайте задержку и данные серверов, чтобы выбрать подходящий.",
         download: "Скачать CS1.6 Notifier",
-        downloadNote: "Официальный архив дополнения · TREX",
+        downloadNote: "Официальный пакет дополнения · TREX",
         back: "Назад к дополнениям",
         caption: "CS1.6 Notifier — избранные серверы под рукой",
-        downloadUrl: "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexNotifier1.6.CS.trex"
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/CS1.6%20Notifier.trex"
+      }
+    };
+
+    const HALF_LIFE_ADDON_I18N = {
+      ar: {
+        eyebrow: "إضافة لبرنامج Trex Dashboard",
+        title: "HalfLife1 Notifier",
+        description: "إضافة لبرنامج Trex Dashboard معمولة للعبة Half-Life 1. تابع سيرفراتك المفضلة من Discord، واستكشف سيرفرات عامة وقارن اللاعبين والخريطة وزمن الاستجابة.",
+        featureOne: "تابع سيرفرات Half-Life 1 المفضلة من غير ما تفتح اللعبة.",
+        featureTwo: "استكشف قوائم سيرفرات عامة وابحث بالاسم أو الخريطة أو العنوان.",
+        featureThree: "يعرض معلومات الاتصال ويتأكد أن عنوان السيرفر يخص Half-Life 1.",
+        download: "تحميل HalfLife1 Notifier",
+        downloadNote: "ملف الإضافة الرسمي · TREX",
+        back: "العودة إلى الإضافات",
+        caption: "HalfLife1 Notifier — اعثر على سيرفرك التالي",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/HalfLife1.Notifier.trex"
+      },
+      en: {
+        eyebrow: "An add-on for Trex Dashboard",
+        title: "HalfLife1 Notifier",
+        description: "A Trex Dashboard add-on made for Half-Life 1. Follow favorite servers through Discord, explore public server lists, and compare players, maps, and latency.",
+        featureOne: "Track favorite Half-Life 1 servers without opening the game.",
+        featureTwo: "Explore public listings and search by server name, map, or address.",
+        featureThree: "View connection details and verify that an address belongs to Half-Life 1.",
+        download: "Download HalfLife1 Notifier",
+        downloadNote: "Official extension package · TREX",
+        back: "Back to add-ons",
+        caption: "HalfLife1 Notifier — find your next server",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/HalfLife1.Notifier.trex"
+      },
+      ru: {
+        eyebrow: "Дополнение для Trex Dashboard",
+        title: "HalfLife1 Notifier",
+        description: "Дополнение Trex Dashboard для Half-Life 1. Следите за избранными серверами через Discord, изучайте общие списки и сравнивайте игроков, карты и задержку.",
+        featureOne: "Следите за избранными серверами Half-Life 1, не запуская игру.",
+        featureTwo: "Ищите в общих списках по названию, карте или адресу.",
+        featureThree: "Просматривайте данные подключения и проверяйте, что адрес относится к Half-Life 1.",
+        download: "Скачать HalfLife1 Notifier",
+        downloadNote: "Официальный пакет дополнения · TREX",
+        back: "Назад к дополнениям",
+        caption: "HalfLife1 Notifier — найдите следующий сервер",
+        downloadUrl: "https://github.com/w4trx/TrexArchive/raw/refs/heads/main/downloads/HalfLife1.Notifier.trex"
       }
     };
 
     let currentLang = localStorage.getItem("trex_lang") || "ar";
     if (!Object.prototype.hasOwnProperty.call(I18N, currentLang)) currentLang = "ar";
     let soundEnabled = localStorage.getItem("trex_sound_enabled") !== "false";
+    let currentAddonId = "cs16-notifier";
     let audioContext = null;
     let toastTimeout = 0;
     let cursorKnockTimeout = 0;
@@ -1357,17 +1413,7 @@
       document.getElementById("dashboard-back-label").textContent = dashboardText.back;
       document.getElementById("dashboard-showcase-caption").textContent = dashboardText.showcaseCaption;
       document.getElementById("launch-message-text").textContent = dashboardText.launch;
-      const addonText = ADDON_I18N[currentLang];
-      document.getElementById("addon-detail-eyebrow").textContent = addonText.eyebrow;
-      document.getElementById("addon-detail-title").textContent = addonText.title;
-      document.getElementById("addon-detail-description").textContent = addonText.description;
-      document.getElementById("addon-detail-feature-one").textContent = addonText.featureOne;
-      document.getElementById("addon-detail-feature-two").textContent = addonText.featureTwo;
-      document.getElementById("addon-detail-feature-three").textContent = addonText.featureThree;
-      document.getElementById("addon-detail-download-label").textContent = addonText.download;
-      document.getElementById("addon-detail-download-note").textContent = addonText.downloadNote;
-      document.getElementById("addon-back-label").textContent = addonText.back;
-      document.getElementById("addon-detail-caption").textContent = addonText.caption;
+      applyAddonLanguage();
 
       renderProjects();
       renderAddons();
@@ -1380,7 +1426,7 @@
       const isDashboard = !isAddon && item.id === "trex-dashboard";
       const isDownloadableAddon = isAddon && Boolean(item.downloadUrl);
       const ariaLabel = title + ": " + (isDashboard ? DASHBOARD_I18N[currentLang].eyebrow : isDownloadableAddon ? I18N[currentLang].downloadReady : I18N[currentLang].comingSoon);
-      const cardAction = isDashboard ? "data-open-dashboard" : isDownloadableAddon ? "data-open-addon" : "data-under-development";
+      const cardAction = isDashboard ? "data-open-dashboard" : isDownloadableAddon ? "data-open-addon=\"" + escapeHtml(item.id) + "\"" : "data-under-development";
       const cardStatus = isDashboard ? DASHBOARD_I18N[currentLang].download : isDownloadableAddon ? I18N[currentLang].downloadReady : I18N[currentLang].comingSoon;
 
       return "<article class=\"" + cardClass + (isDashboard ? " dashboard-project-card" : isDownloadableAddon ? " downloadable-addon-card" : "") + "\" role=\"button\" tabindex=\"0\" data-project=\"" + escapeHtml(item.id) + "\" " + cardAction + " aria-label=\"" + escapeHtml(ariaLabel) + "\">" +
@@ -1515,12 +1561,36 @@
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
 
-    function openAddonDetail() {
+    function applyAddonLanguage() {
+      const item = ADDONS_DATA.find(addon => addon.id === currentAddonId) || ADDONS_DATA[0];
+      const addonText = currentAddonId === "halflife1-notifier"
+        ? HALF_LIFE_ADDON_I18N[currentLang]
+        : ADDON_I18N[currentLang];
+      document.getElementById("addon-detail-eyebrow").textContent = addonText.eyebrow;
+      document.getElementById("addon-detail-title").textContent = addonText.title;
+      document.getElementById("addon-detail-description").textContent = addonText.description;
+      document.getElementById("addon-detail-feature-one").textContent = addonText.featureOne;
+      document.getElementById("addon-detail-feature-two").textContent = addonText.featureTwo;
+      document.getElementById("addon-detail-feature-three").textContent = addonText.featureThree;
+      document.getElementById("addon-detail-download-label").textContent = addonText.download;
+      document.getElementById("addon-detail-download-note").textContent = addonText.downloadNote;
+      document.getElementById("addon-back-label").textContent = addonText.back;
+      document.getElementById("addon-detail-caption").textContent = addonText.caption;
+      const image = document.getElementById("addon-detail-image");
+      image.src = item.image;
+      image.alt = addonText.title + " add-on artwork";
+      document.querySelectorAll("#addon-view .addon-logo-orbit img").forEach(logo => { logo.src = item.icon; });
+      document.querySelector("[data-addon-detail-download]").href = addonText.downloadUrl;
+    }
+
+    function openAddonDetail(addonId = "cs16-notifier") {
+      currentAddonId = ADDONS_DATA.some(addon => addon.id === addonId) ? addonId : "cs16-notifier";
+      applyAddonLanguage();
       document.getElementById("home-view").hidden = true;
       document.getElementById("dashboard-view").hidden = true;
       document.getElementById("addon-view").hidden = false;
       document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.id === "nav-addons"));
-      window.history.replaceState(null, "", "#cs16-notifier");
+      window.history.replaceState(null, "", "#" + currentAddonId);
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
 
@@ -1535,13 +1605,14 @@
       if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
     }
 
-    function startSpaceDownload(downloadUrl) {
+    function startSpaceDownload(downloadUrl, projectIcon = "assets/trex-dashboard-logo.png") {
       const overlay = document.getElementById("launch-overlay");
       if (overlay.classList.contains("is-active")) return;
       if (Date.now() - lastInteractionSoundAt > 650) playHeavenlyChime("launch");
       overlay.classList.add("is-active");
       overlay.setAttribute("aria-hidden", "false");
       document.body.classList.add("download-launching");
+      document.querySelector(".launch-mark img").src = projectIcon;
       const starField = document.getElementById("launch-stars");
       const logoCloud = document.getElementById("launch-logo-cloud");
       starField.replaceChildren();
@@ -1556,7 +1627,7 @@
       }
       for (let i = 0; i < 8; i++) {
         const logo = document.createElement("img");
-        logo.src = "assets/trex-dashboard-logo.png";
+        logo.src = projectIcon;
         logo.alt = "";
         logo.className = "launch-floating-logo";
         logo.style.setProperty("--logo-x", (Math.random() * 84 + 8) + "%");
@@ -1580,7 +1651,7 @@
     }
 
     function startDashboardDownload() {
-      startSpaceDownload(DASHBOARD_DOWNLOAD_URL);
+      startSpaceDownload(DASHBOARD_DOWNLOAD_URL, "assets/trex-dashboard-logo.png");
     }
 
     document.addEventListener("click", event => {
@@ -1594,9 +1665,15 @@
       const dashboardCard = target && target.closest("[data-open-dashboard]");
       if (dashboardCard) { event.preventDefault(); openDashboardProject(); return; }
       const addonCard = target && target.closest("[data-open-addon]");
-      if (addonCard) { event.preventDefault(); openAddonDetail(); return; }
+      if (addonCard) { event.preventDefault(); openAddonDetail(addonCard.dataset.openAddon); return; }
       const addonDetailButton = target && target.closest("[data-addon-detail-download]");
-      if (addonDetailButton) { event.preventDefault(); startSpaceDownload(ADDON_I18N[currentLang].downloadUrl); return; }
+      if (addonDetailButton) {
+        event.preventDefault();
+        const selectedAddon = ADDONS_DATA.find(addon => addon.id === currentAddonId) || ADDONS_DATA[0];
+        const addonText = currentAddonId === "halflife1-notifier" ? HALF_LIFE_ADDON_I18N[currentLang] : ADDON_I18N[currentLang];
+        startSpaceDownload(addonText.downloadUrl, selectedAddon.icon);
+        return;
+      }
       const downloadButton = target && target.closest("[data-dashboard-download]");
       if (downloadButton) { event.preventDefault(); startDashboardDownload(); return; }
       const addonDownload = target && target.closest("[data-addon-download]");
@@ -1630,11 +1707,15 @@
       }
       const addonCard = target && target.closest("[data-open-addon]");
       if (addonCard && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault(); openAddonDetail(); return;
+        event.preventDefault(); openAddonDetail(addonCard.dataset.openAddon); return;
       }
       const addonDetailButton = target && target.closest("[data-addon-detail-download]");
       if (addonDetailButton && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault(); startSpaceDownload(ADDON_I18N[currentLang].downloadUrl); return;
+        event.preventDefault();
+        const selectedAddon = ADDONS_DATA.find(addon => addon.id === currentAddonId) || ADDONS_DATA[0];
+        const addonText = currentAddonId === "halflife1-notifier" ? HALF_LIFE_ADDON_I18N[currentLang] : ADDON_I18N[currentLang];
+        startSpaceDownload(addonText.downloadUrl, selectedAddon.icon);
+        return;
       }
       const downloadButton = target && target.closest("[data-dashboard-download]");
       if (downloadButton && (event.key === "Enter" || event.key === " ")) {
@@ -1824,6 +1905,10 @@
     resizeScene();
     drawSpace();
     applyLanguage(currentLang);
+    const deepLinkedAddon = window.location.hash.slice(1);
+    if (ADDONS_DATA.some(addon => addon.id === deepLinkedAddon)) openAddonDetail(deepLinkedAddon);
   </script>
 </body>
 </html>
+
+
