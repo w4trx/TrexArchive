@@ -845,6 +845,75 @@
       .addons-grid { grid-template-columns: 1fr; }
       .release-console { min-height: 230px; }
     }
+    .dashboard-view { padding: 34px 0 74px; min-height: calc(100vh - 150px); }
+    .dashboard-back-row { margin-bottom: 25px; }
+    .dashboard-back { display: inline-flex; align-items: center; gap: 9px; color: var(--text-muted); text-decoration: none; font-weight: 700; transition: color .2s, transform .2s; }
+    .dashboard-back:hover { color: #fff; transform: translateX(-3px); }
+    html[dir="rtl"] .dashboard-back:hover { transform: translateX(3px); }
+    .dashboard-detail-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+    .dashboard-copy { position: relative; isolation: isolate; min-height: 500px; display: flex; align-items: center; }
+    .dashboard-copy-content { position: relative; z-index: 2; max-width: 640px; padding: 44px 20px; }
+    .dashboard-eyebrow { display: inline-flex; color: #ddc3ff; border: 1px solid rgba(192,132,252,.36); background: rgba(147,51,234,.13); border-radius: 999px; padding: 7px 14px; font-size: .83rem; }
+    .dashboard-copy h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.08; margin: 22px 0 18px; text-shadow: 0 0 32px rgba(192,132,252,.24); }
+    .dashboard-lead { max-width: 600px; color: var(--text-muted); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.9; }
+    .dashboard-features { list-style: none; display: grid; gap: 14px; margin: 25px 0 29px; color: #ddd7ec; line-height: 1.7; }
+    .dashboard-features li { display: flex; align-items: flex-start; gap: 11px; }
+    .feature-orb { flex: 0 0 25px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; color: #f3ddff; background: rgba(147,51,234,.32); box-shadow: 0 0 17px rgba(192,132,252,.32); font-size: .78rem; margin-top: 2px; }
+    .dashboard-download-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
+    .dashboard-download { min-height: 52px; padding-inline: 22px; box-shadow: 0 10px 32px rgba(147,51,234,.24); }
+    .dashboard-download:hover { box-shadow: 0 12px 42px rgba(192,132,252,.5); }
+    .download-glyph { font-size: 1.35rem; line-height: 1; }
+    .dashboard-download-wrap > span { color: var(--text-muted); font-size: .83rem; }
+    .dashboard-logo-orbit { position: absolute; inset: 2% -2%; z-index: 1; pointer-events: none; }
+    .dashboard-logo-orbit img { position: absolute; width: clamp(38px, 5vw, 66px); aspect-ratio: 1; object-fit: contain; border-radius: 22%; opacity: .66; filter: drop-shadow(0 0 15px rgba(192,132,252,.43)); animation: logo-drift 8s ease-in-out infinite; }
+    .dashboard-logo-orbit img:nth-child(1) { top: 8%; left: 8%; animation-delay: -1s; }
+    .dashboard-logo-orbit img:nth-child(2) { top: 18%; right: 3%; width: clamp(30px, 4vw, 50px); animation-delay: -3s; }
+    .dashboard-logo-orbit img:nth-child(3) { bottom: 12%; left: 0; width: clamp(28px, 4vw, 48px); animation-delay: -5s; }
+    .dashboard-logo-orbit img:nth-child(4) { bottom: 4%; right: 14%; animation-delay: -2s; }
+    @keyframes logo-drift { 0%,100% { transform: translate3d(0,0,0) rotate(-8deg); } 50% { transform: translate3d(0,-18px,0) rotate(8deg); } }
+    .dashboard-showcase-frame { position: relative; margin: 0; padding: 9px; border: 1px solid rgba(192,132,252,.25); border-radius: 22px; background: linear-gradient(145deg, rgba(31,35,48,.94), rgba(13,14,21,.96)); box-shadow: 0 28px 90px rgba(0,0,0,.46), 0 0 55px rgba(147,51,234,.13); transform: perspective(1100px) rotateY(-3deg); }
+    html[dir="rtl"] .dashboard-showcase-frame { transform: perspective(1100px) rotateY(3deg); }
+    .dashboard-showcase-frame img { display: block; width: 100%; height: auto; min-height: 270px; object-fit: cover; border-radius: 14px; }
+    .dashboard-showcase-frame figcaption { padding: 13px 14px 6px; color: var(--text-muted); font-size: .86rem; text-align: center; }
+    .showcase-glow { position: absolute; inset: 12% -6%; z-index: -1; border-radius: 50%; background: rgba(147,51,234,.25); filter: blur(55px); }
+    .dashboard-project-card { cursor: pointer; }
+    .dashboard-project-card .status-pill { border-color: rgba(192,132,252,.42); }
+    .launch-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: rgba(6,5,13,.97); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .42s ease, visibility .42s; }
+    .launch-overlay.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+    .launch-aura { position: absolute; width: min(90vw, 950px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(250,245,255,.62) 0, rgba(192,132,252,.34) 17%, rgba(103,60,214,.15) 43%, transparent 70%); filter: blur(12px); transform: scale(.22); opacity: .2; }
+    .launch-overlay.is-active .launch-aura { animation: aura-bloom 2.6s cubic-bezier(.12,.72,.2,1) forwards; }
+    @keyframes aura-bloom { 0% { transform: scale(.16); opacity: .18; } 55% { opacity: .95; } 100% { transform: scale(1.3); opacity: .72; } }
+    .launch-stars, .launch-logo-cloud { position: absolute; inset: 0; }
+    .launch-stars i { position: absolute; left: var(--star-x); top: var(--star-y); width: var(--star-size); height: var(--star-size); border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 18px 5px #e9d5ff, 0 0 42px 12px rgba(192,132,252,.8); animation: star-burst 1.5s ease-out var(--star-delay) both; }
+    @keyframes star-burst { 0% { transform: scale(.1); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+    .launch-floating-logo { position: absolute; left: var(--logo-x); top: var(--logo-y); width: clamp(40px, 7vw, 86px); filter: brightness(.8) drop-shadow(0 0 6px rgba(192,132,252,.45)); opacity: 0; animation: logo-flare 1.8s ease-out var(--logo-delay) both; }
+    @keyframes logo-flare { 0% { transform: scale(.1) rotate(-40deg); opacity: 0; filter: brightness(.8) drop-shadow(0 0 4px #fff); } 44% { opacity: 1; filter: brightness(2.7) drop-shadow(0 0 27px #fff); } 100% { transform: scale(1.25) rotate(12deg); opacity: 0; filter: brightness(1.8) drop-shadow(0 0 24px #c084fc); } }
+    .launch-message { position: relative; z-index: 2; width: min(88vw, 560px); text-align: center; }
+    .launch-mark { width: 102px; aspect-ratio: 1; margin: 0 auto 26px; padding: 13px; border-radius: 30px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.58); box-shadow: 0 0 28px rgba(192,132,252,.56); animation: mark-pulse 1.05s ease-in-out infinite alternate; }
+    .launch-mark img { width: 100%; height: 100%; object-fit: contain; }
+    @keyframes mark-pulse { to { transform: scale(1.08); box-shadow: 0 0 68px rgba(232,213,255,.95); } }
+    .launch-message p { font-size: clamp(1.15rem, 2.8vw, 1.8rem); font-weight: 700; text-shadow: 0 0 20px rgba(232,213,255,.68); }
+    .launch-progress { display: block; width: min(300px, 78vw); height: 3px; margin: 22px auto 0; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,.16); }
+    .launch-progress i { display: block; width: 38%; height: 100%; border-radius: inherit; background: #fff; box-shadow: 0 0 13px #fff; animation: launch-progress 2s ease-in-out infinite; }
+    @keyframes launch-progress { 0% { transform: translateX(-130%); } 100% { transform: translateX(360%); } }
+    html[dir="rtl"] .launch-progress i { animation-name: launch-progress-rtl; }
+    @keyframes launch-progress-rtl { 0% { transform: translateX(360%); } 100% { transform: translateX(-130%); } }
+    .launch-rocket { position: absolute; z-index: 1; left: 50%; bottom: -150px; width: 70px; color: #e9d5ff; filter: drop-shadow(0 0 22px #c084fc); opacity: 0; }
+    .launch-overlay.is-active .launch-rocket { animation: rocket-rise 2.1s cubic-bezier(.32,.04,.5,.98) .18s both; }
+    @keyframes rocket-rise { 0% { opacity: 0; transform: translate(-50%, 0) rotate(-7deg); } 10% { opacity: 1; } 100% { opacity: 0; transform: translate(160px, -125vh) rotate(9deg); } }
+    body.download-launching { overflow: hidden; }
+    @media (max-width: 820px) {
+      .dashboard-detail-layout { grid-template-columns: 1fr; gap: 10px; }
+      .dashboard-copy { min-height: 440px; order: 1; }
+      .dashboard-copy-content { padding: 28px 8px; }
+      .dashboard-showcase-frame { order: 2; transform: none; }
+      html[dir="rtl"] .dashboard-showcase-frame { transform: none; }
+      .dashboard-showcase-frame img { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dashboard-logo-orbit img, .launch-overlay.is-active .launch-aura, .launch-stars i, .launch-floating-logo, .launch-overlay.is-active .launch-rocket, .launch-mark, .launch-progress i { animation-duration: .01ms !important; }
+      .dashboard-showcase-frame { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -964,17 +1033,55 @@
         <div class="grid addons-grid" id="addons-grid"></div>
       </section>
     </div>
+    <section id="dashboard-view" class="dashboard-view" hidden aria-labelledby="dashboard-title">
+      <div class="dashboard-back-row">
+        <a href="#projects" class="dashboard-back" id="dashboard-back-projects"><span aria-hidden="true">←</span><span id="dashboard-back-label"></span></a>
+      </div>
+      <div class="dashboard-detail-layout">
+        <div class="dashboard-copy">
+          <div class="dashboard-logo-orbit" aria-hidden="true">
+            <img src="assets/trex-dashboard-logo.png" alt="" /><img src="assets/trex-dashboard-logo.png" alt="" />
+            <img src="assets/trex-dashboard-logo.png" alt="" /><img src="assets/trex-dashboard-logo.png" alt="" />
+          </div>
+          <div class="dashboard-copy-content">
+            <span class="dashboard-eyebrow" id="dashboard-eyebrow"></span>
+            <h1 id="dashboard-title"></h1>
+            <p class="dashboard-lead" id="dashboard-description"></p>
+            <ul class="dashboard-features">
+              <li><span class="feature-orb">✦</span><span id="dashboard-feature-one"></span></li>
+              <li><span class="feature-orb">✦</span><span id="dashboard-feature-two"></span></li>
+              <li><span class="feature-orb">✦</span><span id="dashboard-feature-three"></span></li>
+            </ul>
+            <div class="dashboard-download-wrap">
+              <a class="btn btn-primary dashboard-download" href="https://github.com/w4trx/TrexArchive/releases/download/releases/TrexDashboardSetup.exe" data-dashboard-download><span class="download-glyph" aria-hidden="true">↓</span><span id="dashboard-download-label"></span></a>
+              <span id="dashboard-download-note"></span>
+            </div>
+          </div>
+        </div>
+        <figure class="dashboard-showcase-frame">
+          <span class="showcase-glow" aria-hidden="true"></span>
+          <img src="assets/trex-dashboard-showcase.png" alt="Trex Dashboard extension workspace" id="dashboard-showcase-image" />
+          <figcaption id="dashboard-showcase-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer id="footer-text"></footer>
   <div id="trex-cursor" aria-hidden="true"><img src="assets/trex-cursor.png" alt="" /></div>
   <div class="dev-toast" id="dev-toast" role="status" aria-live="polite"></div>
+  <section class="launch-overlay" id="launch-overlay" aria-hidden="true" role="status" aria-live="polite">
+    <div class="launch-aura" aria-hidden="true"></div><div class="launch-stars" id="launch-stars" aria-hidden="true"></div>
+    <div class="launch-logo-cloud" id="launch-logo-cloud" aria-hidden="true"></div>
+    <div class="launch-message"><div class="launch-mark"><img src="assets/trex-dashboard-logo.png" alt="" /></div><p id="launch-message-text"></p><span class="launch-progress"><i></i></span></div>
+    <svg class="launch-rocket" viewBox="0 0 80 140" aria-hidden="true"><path d="M40 6C22 25 20 51 23 76l17 17 17-17C60 51 58 25 40 6Z" fill="currentColor"/><path d="m24 60-16 16 14 6M56 60l16 16-14 6M32 92l-6 23 14-11 14 11-6-23" fill="currentColor"/><circle cx="40" cy="47" r="8" fill="#171123"/></svg>
+  </section>
 
   <script>
     const PROJECTS_DATA = [
       {
         id: "trex-dashboard",
-        image: "assets/trex-dashboard-poster-v2.svg",
+        image: "assets/trex-dashboard-showcase.png",
         title: { ar: "Trex Dashboard", en: "Trex Dashboard", ru: "Trex Dashboard" },
       },
       {
@@ -1078,6 +1185,39 @@
       }
     };
 
+    const DASHBOARD_I18N = {
+      ar: {
+        eyebrow: "مساحة عمل للإضافات", title: "Trex Dashboard",
+        description: "تطبيق ويندوز لإدارة الإضافات التي تضيفها بنفسك. اختر ملف الإضافة الرسمي، ثم جهّز إعداداته وشغّله أو أوقفه من لوحة واحدة.",
+        featureOne: "يتحقق من ملفات ZIP بمقارنتها بإصدارات GitHub الرسمية قبل الإضافة.",
+        featureTwo: "يبني صفحة الإعدادات من config.json الموجود داخل كل إضافة، ويعرض حقولها حسب محتواها.",
+        featureThree: "يدير التشغيل والإيقاف والتشغيل مع Windows، مع حفظ بيانات الإضافة محلياً.",
+        download: "تحميل Trex Dashboard", downloadNote: "المثبت الرسمي لنظام Windows",
+        back: "العودة إلى المشاريع", showcaseCaption: "إدارة إضافاتك من مساحة عمل واحدة",
+        launch: "نجهّز لك مساحة الانطلاق..."
+      },
+      en: {
+        eyebrow: "Extension workspace", title: "Trex Dashboard",
+        description: "A Windows app for managing the extensions you add. Choose an official extension package, configure it, then run or stop it from one workspace.",
+        featureOne: "Checks ZIP files against official GitHub release contents before installation.",
+        featureTwo: "Builds each extension’s settings from its own config.json and shows fields based on that file.",
+        featureThree: "Manages running, stopping, Windows startup, and keeps extension data on your device.",
+        download: "Download Trex Dashboard", downloadNote: "Official Windows installer",
+        back: "Back to projects", showcaseCaption: "Manage your extensions from one workspace",
+        launch: "Preparing your launch..."
+      },
+      ru: {
+        eyebrow: "Рабочее пространство дополнений", title: "Trex Dashboard",
+        description: "Приложение для Windows, которое помогает управлять добавленными вами дополнениями. Выберите официальный архив, настройте его, затем запустите или остановите в одном окне.",
+        featureOne: "Перед установкой сверяет ZIP-файлы с содержимым официальных релизов GitHub.",
+        featureTwo: "Создаёт настройки из config.json каждого дополнения и показывает поля из этого файла.",
+        featureThree: "Управляет запуском, остановкой и автозапуском Windows, а данные дополнений хранит локально.",
+        download: "Скачать Trex Dashboard", downloadNote: "Официальный установщик для Windows",
+        back: "Назад к проектам", showcaseCaption: "Управляйте дополнениями в одном рабочем пространстве",
+        launch: "Готовим запуск..."
+      }
+    };
+
     let currentLang = localStorage.getItem("trex_lang") || "ar";
     if (!Object.prototype.hasOwnProperty.call(I18N, currentLang)) currentLang = "ar";
     let soundEnabled = localStorage.getItem("trex_sound_enabled") !== "false";
@@ -1131,6 +1271,18 @@
       document.getElementById("addons-title").textContent = t.addonsTitle;
       document.getElementById("addons-sub").textContent = t.addonsSub;
       document.getElementById("footer-text").textContent = t.footer;
+      const dashboardText = DASHBOARD_I18N[currentLang];
+      document.getElementById("dashboard-eyebrow").textContent = dashboardText.eyebrow;
+      document.getElementById("dashboard-title").textContent = dashboardText.title;
+      document.getElementById("dashboard-description").textContent = dashboardText.description;
+      document.getElementById("dashboard-feature-one").textContent = dashboardText.featureOne;
+      document.getElementById("dashboard-feature-two").textContent = dashboardText.featureTwo;
+      document.getElementById("dashboard-feature-three").textContent = dashboardText.featureThree;
+      document.getElementById("dashboard-download-label").textContent = dashboardText.download;
+      document.getElementById("dashboard-download-note").textContent = dashboardText.downloadNote;
+      document.getElementById("dashboard-back-label").textContent = dashboardText.back;
+      document.getElementById("dashboard-showcase-caption").textContent = dashboardText.showcaseCaption;
+      document.getElementById("launch-message-text").textContent = dashboardText.launch;
 
       renderProjects();
       renderAddons();
@@ -1140,12 +1292,15 @@
     function renderCard(item, isAddon) {
       const title = item.title[currentLang];
       const cardClass = isAddon ? "card addon-card" : "card project-card";
-      const ariaLabel = title + ": " + I18N[currentLang].comingSoon;
+      const isDashboard = !isAddon && item.id === "trex-dashboard";
+      const ariaLabel = title + ": " + (isDashboard ? DASHBOARD_I18N[currentLang].eyebrow : I18N[currentLang].comingSoon);
+      const cardAction = isDashboard ? "data-open-dashboard" : "data-under-development";
+      const cardStatus = isDashboard ? DASHBOARD_I18N[currentLang].download : I18N[currentLang].comingSoon;
 
-      return "<article class=\"" + cardClass + "\" role=\"button\" tabindex=\"0\" data-project=\"" + escapeHtml(item.id) + "\" data-under-development aria-label=\"" + escapeHtml(ariaLabel) + "\">" +
+      return "<article class=\"" + cardClass + (isDashboard ? " dashboard-project-card" : "") + "\" role=\"button\" tabindex=\"0\" data-project=\"" + escapeHtml(item.id) + "\" " + cardAction + " aria-label=\"" + escapeHtml(ariaLabel) + "\">" +
         "<div class=\"card-img-wrap\">" +
           "<img src=\"" + escapeHtml(item.image) + "\" alt=\"" + escapeHtml(title) + "\" loading=\"lazy\" decoding=\"async\" />" +
-          "<span class=\"status-pill\"><span class=\"status-light\"></span>" + escapeHtml(I18N[currentLang].comingSoon) + "</span>" +
+          "<span class=\"status-pill\"><span class=\"status-light\"></span>" + escapeHtml(cardStatus) + "</span>" +
         "</div>" +
         "<div class=\"card-body\">" +
           "<h3 class=\"card-title\">" + escapeHtml(title) + "</h3>" +
@@ -1210,12 +1365,20 @@
           if (!soundEnabled || context.state !== "running") return;
           const notes = kind === "hover"
             ? [{ frequency: 987.77, delay: 0, duration: 0.46, volume: 0.012 }]
-            : [
-                { frequency: 523.25, delay: 0, duration: 0.72, volume: 0.022 },
-                { frequency: 783.99, delay: 0.035, duration: 0.84, volume: 0.018 },
-                { frequency: 1046.5, delay: 0.075, duration: 0.9, volume: 0.012 },
-                { frequency: 1567.98, delay: 0.14, duration: 0.75, volume: 0.006 }
-              ];
+            : kind === "launch"
+              ? [
+                  { frequency: 392, delay: 0, duration: 1.1, volume: 0.022 },
+                  { frequency: 587.33, delay: 0.04, duration: 1.2, volume: 0.019 },
+                  { frequency: 783.99, delay: 0.1, duration: 1.3, volume: 0.016 },
+                  { frequency: 1174.66, delay: 0.18, duration: 1.45, volume: 0.012 },
+                  { frequency: 1567.98, delay: 0.3, duration: 1.65, volume: 0.009 }
+                ]
+              : [
+                  { frequency: 523.25, delay: 0, duration: 0.72, volume: 0.022 },
+                  { frequency: 783.99, delay: 0.035, duration: 0.84, volume: 0.018 },
+                  { frequency: 1046.5, delay: 0.075, duration: 0.9, volume: 0.012 },
+                  { frequency: 1567.98, delay: 0.14, duration: 0.75, volume: 0.006 }
+                ];
 
           notes.forEach(note => {
             const oscillator = context.createOscillator();
@@ -1252,22 +1415,102 @@
       if (soundEnabled) playHeavenlyChime("click");
     });
 
+    const DASHBOARD_DOWNLOAD_URL = "https://github.com/w4trx/TrexArchive/releases/download/releases/TrexDashboardSetup.exe";
+    let lastInteractionSoundAt = 0;
+    let downloadLaunchTimeout = 0;
+
+    function openDashboardProject() {
+      document.getElementById("home-view").hidden = true;
+      document.getElementById("dashboard-view").hidden = false;
+      document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.id === "nav-projects"));
+      window.history.replaceState(null, "", "#trex-dashboard");
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+
+    function showArchiveSection(hash) {
+      const section = hash === "#home" ? "home" : hash === "#addons" ? "addons" : "projects";
+      document.getElementById("dashboard-view").hidden = true;
+      document.getElementById("home-view").hidden = false;
+      document.querySelectorAll(".nav-links a").forEach(link => link.classList.toggle("active", link.id === "nav-" + section));
+      window.history.replaceState(null, "", hash);
+      const target = document.querySelector(hash);
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+    }
+
+    function startDashboardDownload() {
+      const overlay = document.getElementById("launch-overlay");
+      if (overlay.classList.contains("is-active")) return;
+      if (Date.now() - lastInteractionSoundAt > 650) playHeavenlyChime("launch");
+      overlay.classList.add("is-active");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("download-launching");
+      const starField = document.getElementById("launch-stars");
+      const logoCloud = document.getElementById("launch-logo-cloud");
+      starField.replaceChildren();
+      logoCloud.replaceChildren();
+      for (let i = 0; i < 64; i++) {
+        const star = document.createElement("i");
+        star.style.setProperty("--star-x", (Math.random() * 100) + "%");
+        star.style.setProperty("--star-y", (Math.random() * 100) + "%");
+        star.style.setProperty("--star-delay", (Math.random() * 0.65) + "s");
+        star.style.setProperty("--star-size", (Math.random() * 5 + 2) + "px");
+        starField.appendChild(star);
+      }
+      for (let i = 0; i < 8; i++) {
+        const logo = document.createElement("img");
+        logo.src = "assets/trex-dashboard-logo.png";
+        logo.alt = "";
+        logo.className = "launch-floating-logo";
+        logo.style.setProperty("--logo-x", (Math.random() * 84 + 8) + "%");
+        logo.style.setProperty("--logo-y", (Math.random() * 76 + 12) + "%");
+        logo.style.setProperty("--logo-delay", (Math.random() * 0.5) + "s");
+        logoCloud.appendChild(logo);
+      }
+      window.clearTimeout(downloadLaunchTimeout);
+      downloadLaunchTimeout = window.setTimeout(() => { window.location.href = DASHBOARD_DOWNLOAD_URL; }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1200 : 2700);
+    }
+
     document.addEventListener("click", event => {
-      const card = event.target instanceof Element ? event.target.closest("[data-under-development]") : null;
+      const target = event.target instanceof Element ? event.target : null;
+      const sectionLink = target && target.closest("#nav-brand, #nav-home, #nav-projects, #nav-addons, #dashboard-back-projects");
+      if (sectionLink) {
+        event.preventDefault();
+        showArchiveSection(sectionLink.getAttribute("href") || "#home");
+        return;
+      }
+      const dashboardCard = target && target.closest("[data-open-dashboard]");
+      if (dashboardCard) { event.preventDefault(); openDashboardProject(); return; }
+      const downloadButton = target && target.closest("[data-dashboard-download]");
+      if (downloadButton) { event.preventDefault(); startDashboardDownload(); return; }
+      const card = target && target.closest("[data-under-development]");
       if (!card) return;
       event.preventDefault();
       showDevelopmentNotice(card);
     });
 
     document.addEventListener("keydown", event => {
-      const card = event.target instanceof Element ? event.target.closest("[data-under-development]") : null;
+      const target = event.target instanceof Element ? event.target : null;
+      const dashboardCard = target && target.closest("[data-open-dashboard]");
+      if (dashboardCard && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault(); openDashboardProject(); return;
+      }
+      const downloadButton = target && target.closest("[data-dashboard-download]");
+      if (downloadButton && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault(); startDashboardDownload(); return;
+      }
+      const card = target && target.closest("[data-under-development]");
       if (!card || (event.key !== "Enter" && event.key !== " ")) return;
       if (event.key === " ") event.preventDefault();
       showDevelopmentNotice(card);
     });
 
     document.addEventListener("pointerdown", event => {
-      if (event.button === undefined || event.button === 0) playHeavenlyChime("click");
+      if (event.button === undefined || event.button === 0) {
+        const target = event.target instanceof Element ? event.target : null;
+        const kind = target && target.closest("[data-dashboard-download]") ? "launch" : "click";
+        lastInteractionSoundAt = Date.now();
+        playHeavenlyChime(kind);
+      }
     }, { passive: true });
 
     // Interactive starfield: particles drift, connect, and move away from the pointer.
@@ -1389,7 +1632,7 @@
         cursor.style.setProperty("--cursor-x", pointer.x + "px");
         cursor.style.setProperty("--cursor-y", pointer.y + "px");
         cursor.classList.add("is-visible");
-        const target = event.target instanceof Element ? event.target.closest("a, button, [data-under-development]") : null;
+        const target = event.target instanceof Element ? event.target.closest("a, button, [data-under-development], [data-open-dashboard], [data-dashboard-download]") : null;
         cursor.classList.toggle("is-hovering", Boolean(target));
 
         const now = performance.now();
